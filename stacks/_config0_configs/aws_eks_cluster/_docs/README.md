@@ -1,7 +1,7 @@
 # AWS EKS Cluster
 
 ## Description
-This stack creates and configures an Amazon EKS (Elastic Kubernetes Service) cluster. It handles the creation of the EKS cluster infrastructure and optionally maps AWS IAM roles to EKS RBAC permissions.
+This stack creates and configures an Amazon EKS (Elastic Kubernetes Service) cluster. It handles the creation of the EKS cluster infrastructure.
 
 ## Variables
 
@@ -19,10 +19,7 @@ This stack creates and configures an Amazon EKS (Elastic Kubernetes Service) clu
 | Name | Description | Default |
 |------|-------------|---------|
 | eks_cluster_version | Kubernetes version for EKS | 1.25 |
-| role_name | Configuration for role name | None |
 | aws_default_region | Default AWS region | eu-west-1 |
-| compute_type | Configuration for compute type | BUILD_GENERAL1_SMALL |
-| image_type | Configuration for image type | LINUX_CONTAINER |
 | timeout | Configuration for timeout | 2700 |
 
 ## Dependencies
@@ -33,8 +30,6 @@ This stack creates and configures an Amazon EKS (Elastic Kubernetes Service) clu
 ### Execgroups
 - [config0-hub:::aws_eks::eks-cluster](http://config0.http.redirects.s3-website-us-east-1.amazonaws.com/assets/exec/groups/config0-hub/aws_eks/eks-cluster/default)
 
-### Scripts
-- [config0-hub:::aws::shellout-with-codebuild](http://config0.http.redirects.s3-website-us-east-1.amazonaws.com/assets/scripts/config0-hub/aws/shellout-with-codebuild/default)
 
 ## License
 <pre>

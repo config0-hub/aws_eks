@@ -15,37 +15,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 '''
 
-import json
-
 from config0_publisher.terraform import TFConstructor
-
-
-def _get_buildspec():
-
-    contents_1 = '''version: 0.2
-phases:
-  install:
-    on-failure: ABORT
-    commands:
-      - echo "Installing kubectl ..."
-      - curl --silent --location -o /tmp/kubectl https://amazon-eks.s3.us-west-2.amazonaws.com/1.19.6/2021-01-05/bin/linux/amd64/kubectl
-      - chmod +x /tmp/kubectl
-      - echo "Installing eksctl ..."
-      - curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" | tar xz -C /tmp
-      - chmod +x /tmp/eksctl
-
-'''
-
-    contents_3 = '''
-  build:
-    on-failure: ABORT
-    commands:
-      - export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --output text --query Account)
-      - export EKS_ROLEARN=arn:aws:iam::${AWS_ACCOUNT_ID}:role/${EKS_ROLENAME}
-      - /tmp/eksctl create iamidentitymapping --cluster ${EKS_CLUSTER} --arn ${EKS_ROLEARN} --group system:masters --username admin
-'''
-
-    return contents_1 + contents_3
 
 
 def run(stackargs):
@@ -73,23 +43,10 @@ def run(stackargs):
                              tags="tfvar,db",
                              types="str")
 
-    # mapping eks service account to aws role
-    stack.parse.add_optional(key="role_name",
-                             default=None,
-                             types="str")
-
     stack.parse.add_optional(key="aws_default_region",
                              default="eu-west-1",
                              tags="tfvar,role,db,resource,tf_exec_env",
                              types="str")
-
-    stack.parse.add_optional(key="compute_type",
-                             types="str",
-                             default="BUILD_GENERAL1_SMALL")
-
-    stack.parse.add_optional(key="image_type",
-                             types="str",
-                             default="LINUX_CONTAINER")
 
     # Add execgroup
     stack.add_execgroup("config0-hub:::aws_eks::eks-cluster",
@@ -97,10 +54,6 @@ def run(stackargs):
 
     # Add substack
     stack.add_substack("config0-hub:::config0_core::tf_executor")
-
-    # Add script dependencies
-    stack.add_script("config0-hub:::aws::shellout-with-codebuild",
-                     "shellout_codebuild")
 
     # Initialize
     stack.init_variables()
@@ -124,9 +77,6 @@ def run(stackargs):
                        stack.eks_cluster,
                        tags="db,tf_exec_env",
                        types="str")
-
-    stack.set_variable("build_image",
-                       "aws/codebuild/standard:7.0")
 
     stack.set_variable("timeout", 800)
 
@@ -163,32 +113,5 @@ def run(stackargs):
     stack.tf_executor.insert(display=True,
                              **tf.get())
 
-    if stack.get_attr("role_name"):
-
-        inputargs = {
-            "build_timeout": 900,
-            "compute_type": stack.compute_type,
-            "image_type": stack.image_type,
-            "build_image": stack.build_image,
-            "buildspec": _get_buildspec(),
-        }
-
-        build_env_vars = {
-            "EKS_CLUSTER": stack.eks_cluster,
-            "EKS_ROLENAME": stack.role_name
-        }
-
-        env_vars = {"CODEBUILD_PARAMS_HASH": stack.b64_encode({
-            "buildparams": {
-                "inputargs": inputargs,
-                "env_vars": build_env_vars
-            }
-        })}
-
-        inputargs = {"display": True,
-                     "human_description": "Mapping AWS IAM to EKS role with Codebuild",
-                     "env_vars": json.dumps(env_vars)}
-
-        stack.shellout_codebuild.run(**inputargs)
 
     return stack.get_results()

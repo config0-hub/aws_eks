@@ -22,7 +22,6 @@ This stack automates the creation of an EKS (Elastic Kubernetes Service) cluster
 | eks_cluster_subnet_ids | Subnet IDs for EKS cluster | &nbsp; |
 | cloud_tags_hash | Resource tags for cloud provider | null |
 | remote_stateful_bucket | S3 bucket for Terraform state | null |
-| role_name | Configuration for role name | null |
 | eks_cluster_version | Kubernetes version for EKS | 1.25 |
 | publish_to_saas | Boolean to publish values to config0 SaaS UI | null |
 | eks_node_instance_types | EC2 instance types for EKS nodes | ["t3.medium"] |
@@ -43,9 +42,6 @@ This stack automates the creation of an EKS (Elastic Kubernetes Service) cluster
 
 ### Execgroups
 - [config0-hub:::aws_eks::eks-cluster](http://config0.http.redirects.s3-website-us-east-1.amazonaws.com/assets/exec/groups/config0-hub/aws_eks/eks-cluster/default)
-
-### Scripts
-- [config0-hub:::aws::map-role-aws-to-eks](http://config0.http.redirects.s3-website-us-east-1.amazonaws.com/assets/scripts/config0-hub/aws/map-role-aws-to-eks/default)
 
 ## License
 <pre>
