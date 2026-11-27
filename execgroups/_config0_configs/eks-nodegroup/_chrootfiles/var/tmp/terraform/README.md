@@ -23,7 +23,7 @@ module "eks_node_group" {
   
   # Optional configurations with defaults
   eks_node_capacity_type    = "ON_DEMAND"  # or "SPOT"
-  eks_node_ami_type         = "AL2_x86_64" # Amazon Linux 2 AMI type
+  eks_node_ami_type         = "AL2023_x86_64_STANDARD" # Amazon Linux 2023 AMI type
   eks_node_max_capacity     = 3
   eks_node_min_capacity     = 1
   eks_node_desired_capacity = 2
@@ -52,7 +52,7 @@ module "eks_node_group" {
 | `eks_node_group_name` | Name of the EKS node group | string | | yes |
 | `eks_node_role_arn` | ARN of the IAM role that provides permissions for the EKS node group | string | | yes |
 | `eks_node_capacity_type` | Type of capacity associated with the EKS Node Group (ON_DEMAND, SPOT) | string | `"ON_DEMAND"` | no |
-| `eks_node_ami_type` | Type of Amazon Machine Image (AMI) associated with the EKS Node Group | string | `"AL2_x86_64"` | no |
+| `eks_node_ami_type` | Type of Amazon Machine Image (AMI) associated with the EKS Node Group | string | `"AL2023_x86_64_STANDARD"` | no |
 | `eks_node_max_capacity` | Maximum number of worker nodes in the EKS node group | number | `1` | no |
 | `eks_node_min_capacity` | Minimum number of worker nodes in the EKS node group | number | `1` | no |
 | `eks_node_desired_capacity` | Desired number of worker nodes in the EKS node group | number | `1` | no |

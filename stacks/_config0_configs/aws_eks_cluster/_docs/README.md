@@ -18,9 +18,8 @@ This stack creates and configures an Amazon EKS (Elastic Kubernetes Service) clu
 
 | Name | Description | Default |
 |------|-------------|---------|
-| eks_cluster_version | Kubernetes version for EKS | 1.25 |
+| eks_cluster_version | Kubernetes version for EKS | 1.37 |
 | aws_default_region | Default AWS region | eu-west-1 |
-| timeout | Configuration for timeout | 2700 |
 
 ## Dependencies
 

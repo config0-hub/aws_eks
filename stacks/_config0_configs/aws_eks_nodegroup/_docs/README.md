@@ -12,7 +12,7 @@ This stack creates and manages an Amazon EKS node group attached to an existing 
 | eks_cluster | EKS cluster name | &nbsp; |
 | eks_node_group_subnet_ids | Subnet IDs for EKS node group | &nbsp; |
 | eks_node_capacity_type | EKS node capacity (ON_DEMAND/SPOT) | ON_DEMAND |
-| eks_node_ami_type | AMI type for EKS nodes | AL2_x86_64 |
+| eks_node_ami_type | AMI type for EKS nodes | AL2023_x86_64_STANDARD |
 
 ### Optional Variables
 
@@ -26,7 +26,6 @@ This stack creates and manages an Amazon EKS node group attached to an existing 
 | eks_node_group_name | EKS node group identifier | null |
 | eks_node_disksize | Disk size for EKS nodes (GB) | 25 |
 | aws_default_region | Default AWS region | eu-west-1 |
-| timeout | Configuration for timeout | 2400 |
 
 ## Dependencies
 

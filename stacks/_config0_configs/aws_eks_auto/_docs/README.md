@@ -22,6 +22,7 @@ This stack creates an AWS EKS cluster using Terraform.
 |------|-------------|------|---------|:--------:|
 | vpc_name | The name of the VPC | string | - | yes |
 | eks_cluster | The name of the EKS cluster | string | - | yes |
+| role_names | Comma-separated list of IAM role names to grant access to the EKS cluster | string | config0-iac-codebuild-role,config0-iac-lambda-role | yes |
 | aws_default_region | The AWS region | string | eu-west-1 | no |
 
 ## Outputs

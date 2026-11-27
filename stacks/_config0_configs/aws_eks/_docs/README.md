@@ -12,18 +12,18 @@ This stack automates the creation of an EKS (Elastic Kubernetes Service) cluster
 | vpc_id | VPC network identifier | &nbsp; |
 | eks_cluster_sg_id | EKS cluster security group ID | &nbsp; |
 | eks_node_capacity_type | EKS node capacity (ON_DEMAND/SPOT) | ON_DEMAND |
-| eks_node_ami_type | AMI type for EKS nodes | AL2_x86_64 |
+| eks_node_ami_type | AMI type for EKS nodes | AL2023_x86_64_STANDARD |
 
 ### Optional Variables
 | Name | Description | Default |
 |------|-------------|---------|
-| tf_runtime | Terraform runtime version | tofu:1.9.1 |
+| tf_runtime | Terraform runtime version | tofu:1.10.6 |
 | aws_default_region | Default AWS region | us-west-1 |
 | eks_cluster_subnet_ids | Subnet IDs for EKS cluster | &nbsp; |
 | cloud_tags_hash | Resource tags for cloud provider | null |
 | remote_stateful_bucket | S3 bucket for Terraform state | null |
-| eks_cluster_version | Kubernetes version for EKS | 1.25 |
-| publish_to_saas | Boolean to publish values to config0 SaaS UI | null |
+| eks_cluster_version | Kubernetes version for EKS | 1.37 |
+| publish_to_saas | Boolean to publish values to config0 SaaS UI | false |
 | eks_node_instance_types | EC2 instance types for EKS nodes | ["t3.medium"] |
 | eks_node_role_arn | IAM role ARN for EKS nodes | null |
 | eks_node_max_capacity | Maximum EKS node count | 2 |
