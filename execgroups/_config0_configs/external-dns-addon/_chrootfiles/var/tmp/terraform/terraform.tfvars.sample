@@ -1,6 +1,6 @@
 eks_cluster = "eks-dev"
 aws_default_region = "us-east-1"
-general_external_dns_role = "eks-external-dns"
+general_external_dns_role_name = "eks-external-dns"
 
 # Tags to apply to all resources
 cloud_tags = {

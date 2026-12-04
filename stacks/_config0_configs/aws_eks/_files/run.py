@@ -18,12 +18,6 @@ class Main(newSchedStack):
     def __init__(self, stackargs):
         newSchedStack.__init__(self, stackargs)
 
-        # docker image to execute terraform with
-        self.parse.add_optional(key="tf_runtime",
-                                default="tofu:1.10.6",
-                                tags="cluster,nodegroups",
-                                types="str")
-
         self.parse.add_required(key="eks_cluster",
                                 tags="cluster,nodegroups",
                                 types="str")
@@ -45,18 +39,12 @@ class Main(newSchedStack):
                                 default='null',
                                 types="str,null")
 
-        # add execgroup
-        self.stack.add_execgroup("config0-hub:::aws_eks::eks-cluster",
-                                 "cloud_resource")
-
         # add substacks
         self.stack.add_substack("config0-hub:::aws_eks::aws_eks_cluster")
         self.stack.add_substack("config0-hub:::aws_eks::aws_eks_nodegroup")
 
         # initialize
-        self.stack.init_execgroups()
         self.stack.init_substacks()
-        self.stack.init_scripts()
 
     def run_eks_cluster(self):
         self.parse.add_required(key="vpc_id",
@@ -146,10 +134,6 @@ class Main(newSchedStack):
                                 default="null",
                                 tags="nodegroups",
                                 types="str")
-
-        self.parse.add_optional(key="timeout",
-                                tags="nodegroups",
-                                default=2400)
 
         self.parse.add_optional(key="eks_node_group_subnet_ids",
                                 tags="nodegroups",

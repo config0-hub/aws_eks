@@ -27,7 +27,7 @@ def run(stackargs):
                              tags="tfvar,db",
                              types="str")
 
-    stack.parse.add_required(key="general_external_dns_role",
+    stack.parse.add_required(key="general_external_dns_role_name",
                              tags="tfvar,db",
                              types="str")
 
@@ -46,7 +46,7 @@ def run(stackargs):
                              tags="tfvar,db",
                              types="str")
 
-    stack.parse.add_optional(key="internal",
+    stack.parse.add_optional(key="interval",
                              default="1m",
                              tags="tfvar,db",
                              types="str")
@@ -87,7 +87,7 @@ def run(stackargs):
 
     tf.include(values={
         "aws_default_region": stack.aws_default_region,
-        "role_name": stack.general_external_dns_role,
+        "role_name": stack.general_external_dns_role_name,
         "name": f'{stack.eks_cluster}-external-dns',
     })
 

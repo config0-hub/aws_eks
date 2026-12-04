@@ -17,7 +17,6 @@ This stack automates the creation of an EKS (Elastic Kubernetes Service) cluster
 ### Optional Variables
 | Name | Description | Default |
 |------|-------------|---------|
-| tf_runtime | Terraform runtime version | tofu:1.10.6 |
 | aws_default_region | Default AWS region | us-west-1 |
 | eks_cluster_subnet_ids | Subnet IDs for EKS cluster | &nbsp; |
 | cloud_tags_hash | Resource tags for cloud provider | null |
@@ -31,7 +30,6 @@ This stack automates the creation of an EKS (Elastic Kubernetes Service) cluster
 | eks_node_desired_capacity | Desired EKS node count | 1 |
 | eks_node_disksize | Disk size for EKS nodes (GB) | 25 |
 | eks_node_group_name | EKS node group identifier | null |
-| timeout | Timeout for node group operations | 2400 |
 | eks_node_group_subnet_ids | Subnet IDs for EKS node group | null |
 
 ## Dependencies
@@ -41,7 +39,7 @@ This stack automates the creation of an EKS (Elastic Kubernetes Service) cluster
 - [config0-hub:::aws_eks::aws_eks_nodegroup](http://config0.http.redirects.s3-website-us-east-1.amazonaws.com/assets/stacks/config0-hub/aws_eks_nodegroup/default)
 
 ### Execgroups
-- [config0-hub:::aws_eks::eks-cluster](http://config0.http.redirects.s3-website-us-east-1.amazonaws.com/assets/exec/groups/config0-hub/aws_eks/eks-cluster/default)
+None
 
 ## License
 <pre>

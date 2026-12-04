@@ -29,11 +29,11 @@ You should have received a copy of the GNU General Public License along with thi
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | eks_cluster | The name of the EKS cluster | string | - | yes |
-| general_external_dns_role | IAM role name for External DNS | string | - | yes |
+| general_external_dns_role_name | IAM role name for External DNS | string | - | yes |
 | domain_filters | csv manage DNS records for | csv | "null" | yes |
 | external_dns_policy | DNS record update policy | string | "upsert-only" | no |
 | addon_version | External DNS addon version | string | "v0.18.0-eksbuild.1" | no |
-| internal | Internal setting (likely an interval) | string | "1m" | no |
+| interval | DNS record sync interval | string | "1m" | no |
 | namespace | Kubernetes namespace for External DNS | string | "external-dns" | no |
 | aws_default_region | The AWS region | string | "eu-west-1" | no |
 

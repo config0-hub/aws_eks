@@ -30,7 +30,6 @@ This stack creates and manages an Amazon EKS node group attached to an existing 
 ## Dependencies
 
 ### Substacks
-- [config0-hub:::config0_core::output_resource_to_ui](http://config0.http.redirects.s3-website-us-east-1.amazonaws.com/assets/stacks/config0-hub/output_resource_to_ui/default)
 - [config0-hub:::config0_core::tf_executor](http://config0.http.redirects.s3-website-us-east-1.amazonaws.com/assets/stacks/config0-hub/tf_executor/default)
 
 ### Execgroups

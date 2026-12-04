@@ -120,7 +120,6 @@ variable "eks_cluster" {
 variable "general_external_dns_role_name" {
   description = "Name of the existing general ExternalDNS IAM role with DNS permissions"
   type        = string
-  default     = "external-dns-yofool"
 }
 
 # ExternalDNS Configuration
@@ -162,17 +161,6 @@ variable "txt_owner_id" {
   description = "Unique identifier for this ExternalDNS instance"
   type        = string
   default     = null
-}
-
-variable "log_level" {
-  description = "Log level for ExternalDNS"
-  type        = string
-  default     = "info"
-  
-  validation {
-    condition     = contains(["panic", "fatal", "error", "warn", "info", "debug", "trace"], var.log_level)
-    error_message = "Log level must be one of: panic, fatal, error, warn, info, debug, trace."
-  }
 }
 
 variable "interval" {

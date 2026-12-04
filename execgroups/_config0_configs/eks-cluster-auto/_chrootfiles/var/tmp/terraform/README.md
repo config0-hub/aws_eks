@@ -108,72 +108,11 @@ resource "aws_ec2_tag" "public_subnet_tags" {
 
 ---
 
-## **3. Security Group for the EKS Cluster**
-
-```hcl
-resource "aws_security_group" "eks_cluster_sg" {
-  name        = "${var.cluster_name}-sg"
-  description = "Security group for the EKS cluster"
-  vpc_id      = data.aws_vpc.eks.id
-
-  ingress {
-    description = "Allow Kubernetes API access"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = var.use_private_subnets ? [] : ["YOUR_LAPTOP_PUBLIC_IP/32"]
-  }
-
-  ingress {
-    description = "Allow worker nodes to communicate with the control plane"
-    from_port   = 1025
-    to_port     = 65535
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
-    description = "Allow all outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-}
-```
-
-- **Ingress Rules**:
-  - Allows API access (port `443`) from either private networks (if `use_private_subnets = true`) or your laptop's public IP.
-  - Allows worker nodes to communicate with the control plane on ports `1025-65535`.
-- **Egress Rules**:
-  - Allows all outbound traffic.
+The EKS module puts the cluster on the private subnets and turns on both the public and the private API endpoint.
 
 ---
 
-## **4. EKS Cluster Provisioning**
-
-```hcl
-resource "aws_eks_cluster" "cluster" {
-  name     = var.cluster_name
-  role_arn = aws_iam_role.cluster.arn
-  version  = "1.32"
-
-  vpc_config {
-    subnet_ids              = local.default_subnet_ids
-    security_group_ids      = [aws_security_group.eks_cluster_sg.id]
-    endpoint_private_access = var.use_private_subnets
-    endpoint_public_access  = !var.use_private_subnets
-    public_access_cidrs     = var.use_private_subnets ? [] : ["YOUR_LAPTOP_PUBLIC_IP/32"]
-  }
-}
-```
-
-- **`subnet_ids`:** Dynamically selects private or public subnets based on `use_private_subnets`.
-- **`endpoint_private_access` and `endpoint_public_access`:** Toggles access to the Kubernetes API server based on whether private or public subnets are used.
-
----
-
-## **5. IAM Roles for the Cluster**
+## **3. IAM Roles for the Cluster**
 
 ### **Cluster Role**
 
@@ -214,7 +153,7 @@ resource "aws_iam_role" "node" {
 
 ---
 
-## **6. Policy Attachments**
+## **4. Policy Attachments**
 
 ### **Cluster Role Policies**
 
@@ -256,17 +195,15 @@ resource "aws_iam_role_policy_attachment" "node_policies" {
 
 ---
 
-## **7. Local Variables**
+## **5. Local Variables**
 
 ```hcl
 locals {
   all_subnet_ids    = concat(data.aws_subnets.private.ids, data.aws_subnets.public.ids)
-  default_subnet_ids = var.use_private_subnets ? data.aws_subnets.private.ids : data.aws_subnets.public.ids
 }
 ```
 
 - Combines private and public subnet IDs for tagging.
-- Dynamically selects default subnets based on the `use_private_subnets` variable.
 
 ---
 

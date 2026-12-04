@@ -16,7 +16,6 @@ This stack automates the creation of an EKS (Elastic Kubernetes Service) cluster
 ### Optional Variables
 | Name | Description | Default |
 |------|-------------|---------|
-| tf_runtime | Terraform runtime version | tofu:1.10.6 |
 | aws_default_region | Default AWS region | us-west-1 |
 | cloud_tags_hash | Resource tags for cloud provider | null |
 | remote_stateful_bucket | S3 bucket for Terraform state | null |

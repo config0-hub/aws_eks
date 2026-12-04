@@ -35,6 +35,7 @@ You should have received a copy of the GNU General Public License along with thi
 
 ## Notes
 
+- To read Grafana's generated administrator password from the Kubernetes Secret `grafana` in namespace `monitoring`, run `kubectl -n monitoring get secret grafana -o jsonpath='{.data.admin-password}' | base64 -d`.
 - The stack uses a Terraform constructor to configure and apply the Helm packages
 - Default timeout is set to 800 seconds
 - Both metrics_server and prometheus_grafana installations can be disabled by setting them to "null", None, or "None"

@@ -20,12 +20,6 @@ class Main(newSchedStack):
     def __init__(self, stackargs):
         newSchedStack.__init__(self, stackargs)
 
-        # docker image to execute terraform with
-        self.parse.add_optional(key="tf_runtime",
-                                default="tofu:1.10.6",
-                                tags="cluster,base_helm,external_dns,argocd_crds,argocd",
-                                types="str")
-
         self.parse.add_required(key="eks_cluster",
                                 tags="cluster,base_helm,external_dns,argocd_crds,argocd",
                                 types="str")

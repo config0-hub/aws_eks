@@ -108,7 +108,7 @@ ServiceAccount → Cluster Role → General Role → DNS Permissions
 ## Prerequisites
 
 1. **Existing EKS Cluster** with OIDC provider already configured
-2. **General IAM Role** with DNS permissions (default: `external-dns-yofool`)
+2. **General IAM Role** with DNS permissions, supplied as `general_external_dns_role_name`
 3. **Route53 Hosted Zones** for domains you want to manage
 
 ## Usage
@@ -120,8 +120,8 @@ module "external_dns" {
   # Required
   eks_cluster = "eks-dev"
   
-  # Optional - IAM Role Configuration
-  general_external_dns_role = "external-dns-yofool"  # Your existing general role
+  # Required - IAM Role Configuration
+  general_external_dns_role_name = "eks-external-dns"  # Your existing general role
   
   # Optional - DNS Configuration
   domain_filters = "example.com,dev.example.com"
@@ -134,7 +134,6 @@ module "external_dns" {
   # Optional - Advanced Configuration
   txt_owner_id = "my-cluster-external-dns"
   sources = ["service", "ingress"]
-  log_level = "info"
   interval = "1m"
   
   # Optional - AWS Configuration
@@ -151,14 +150,13 @@ module "external_dns" {
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
 | `eks_cluster` | string | **required** | Name of the EKS cluster |
-| `general_external_dns_role` | string | `"external-dns-yofool"` | Name of existing general ExternalDNS IAM role |
+| `general_external_dns_role_name` | string | **required** | Name of existing general ExternalDNS IAM role |
 | `domain_filters` | csv | None | csv string that ExternalDNS will manage |
 | `external_dns_policy` | string | `"upsert-only"` | ExternalDNS policy: `sync` or `upsert-only` |
 | `addon_version` | string | `"v0.18.0-eksbuild.1"` | Version of the ExternalDNS EKS add-on |
 | `namespace` | string | `"external-dns"` | Kubernetes namespace for ExternalDNS |
 | `txt_owner_id` | string | `null` | Unique identifier (defaults to `{cluster}-external-dns`) |
 | `sources` | list(string) | `["service", "ingress"]` | Kubernetes resources to watch |
-| `log_level` | string | `"info"` | Log level for ExternalDNS |
 | `interval` | string | `"1m"` | Sync interval |
 | `aws_default_region` | string | `"us-west-2"` | AWS region |
 | `cloud_tags` | map(string) | `{}` | Additional tags for resources |
@@ -220,6 +218,7 @@ aws sts assume-role --role-arn <cluster-role-arn> --role-session-name test
 module "external_dns" {
   source = "./external-dns"
   eks_cluster = "my-cluster"
+  general_external_dns_role_name = "eks-external-dns"
 }
 ```
 
@@ -229,6 +228,7 @@ module "external_dns" {
   source = "./external-dns"
   
   eks_cluster = "prod-cluster"
+  general_external_dns_role_name = "eks-external-dns"
   domain_filters = "mycompany.com,api.mycompany.com"
   external_dns_policy = "sync"
   

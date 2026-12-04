@@ -120,9 +120,6 @@ def run(stackargs):
                              tags="tfvar,resource,db,tf_exec_env",
                              types="str")
 
-    # publish_resource -> output_resource_to_ui
-    stack.add_substack("config0-hub:::config0_core::output_resource_to_ui")
-
     # Add execgroup
     stack.add_execgroup("config0-hub:::aws_eks::eks-nodegroup",
                         "tf_execgroup")
@@ -133,7 +130,6 @@ def run(stackargs):
     # Initialize
     stack.init_variables()
     stack.init_execgroups()
-    stack.init_scripts()
     stack.init_substacks()
 
     stack.set_variable(

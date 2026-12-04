@@ -57,10 +57,10 @@ def run(stackargs):
     stack.set_variable("timeout", 800)
 
     if stack.install_metrics_server in ["null", None, "None"]:
-        stack.set_variable("install_metrics_server", None)
+        stack.set_variable("install_metrics_server", False)
 
     if stack.install_prometheus_grafana in ["null", None, "None"]:
-        stack.set_variable("install_prometheus_grafana", None)
+        stack.set_variable("install_prometheus_grafana", False)
 
     # use the terraform constructor (helper)
     # but this is optional

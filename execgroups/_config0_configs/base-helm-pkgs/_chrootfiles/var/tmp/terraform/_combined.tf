@@ -119,7 +119,6 @@ resource "helm_release" "grafana" {
     persistence:
       enabled: true
       size: 10Gi
-    adminPassword: ${var.grafana_admin_password}
     datasources:
       datasources.yaml:
         apiVersion: 1
@@ -202,11 +201,4 @@ variable "default_tags" {
     Environment = "Production"
     ManagedBy   = "Terraform"
   }
-}
-
-variable "grafana_admin_password" {
-  type        = string
-  description = "Grafana admin password"
-  sensitive   = true
-  default     = "admin"
 }

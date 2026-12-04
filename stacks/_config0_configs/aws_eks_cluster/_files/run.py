@@ -59,7 +59,6 @@ def run(stackargs):
     stack.init_variables()
     stack.init_execgroups()
     stack.init_substacks()
-    stack.init_scripts()
 
     stack.set_variable("eks_cluster_subnet_ids",
                        stack.to_list(stack.eks_cluster_subnet_ids),
