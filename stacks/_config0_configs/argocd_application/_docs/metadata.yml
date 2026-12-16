@@ -1,0 +1,14 @@
+desc: Create an Argo CD Application from Git on an existing EKS cluster
+release: 0.1.0
+author: Gary Leong <gary@config0.com>
+license: GPL-3.0
+categories:
+   - aws
+   - kubernetes
+   - eks
+   - argocd
+tags:
+   - eks
+   - argocd
+   - kubernetes
+   - gitops

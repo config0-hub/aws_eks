@@ -42,7 +42,7 @@ def run(stackargs):
                              choices=["upsert-only","sync"])
 
     stack.parse.add_optional(key="addon_version",
-                             default="v0.18.0-eksbuild.1",
+                             default="v0.24.0-eksbuild.2",
                              tags="tfvar,db",
                              types="str")
 

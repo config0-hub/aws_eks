@@ -31,7 +31,7 @@ You should have received a copy of the GNU General Public License along with thi
 | eks_cluster | The name of the EKS cluster | string | - | yes |
 | argocd_namespace | Kubernetes namespace for ArgoCD | string | "argocd" | no |
 | aws_default_region | The AWS region | string | "eu-west-1" | no |
-| argocd_chart_version | The version of the ArgoCD Helm chart | string | "7.1.3" | no |
+| argocd_chart_version | The version of the ArgoCD Helm chart | string | "10.20.9" | no |
 | argocd_chart_repo_url | The URL of the ArgoCD Helm chart repository | string | "https://argoproj.github.io/argo-helm" | no |
 
 ## Notes

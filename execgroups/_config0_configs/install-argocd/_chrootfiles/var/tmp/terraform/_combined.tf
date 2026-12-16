@@ -53,7 +53,7 @@ variable "argocd_namespace" {
 variable "argocd_chart_version" {
   description = "Version of the ArgoCD Helm chart"
   type        = string
-  default     = "7.1.3"
+  default     = "10.20.9"
 }
 
 variable "argocd_chart_repo_url" {
@@ -151,22 +151,13 @@ resource "helm_release" "argocd" {
   namespace        = kubernetes_namespace.argocd.metadata[0].name
   create_namespace = false
 
-  set = [
-    {
-      name  = "installCRDs"
-      value = "false"
-    }
-  ]
-
   values = [yamlencode({
-    controller = { replicaCount = 2 }
-    repoServer = { replicaCount = 2 }
-    server     = { replicaCount = 2 }
-    applicationSet = { replicaCount = 2 }
-    dex        = { replicaCount = 2 }
-    redis      = { replicaCount = 2 }
+    controller     = { replicas = 2 }
+    repoServer     = { replicas = 2 }
+    server         = { replicas = 2 }
+    applicationSet = { replicas = 2 }
     global = {
-      labels = local.sorted_k8_tags
+      additionalLabels = local.sorted_k8_tags
     }
   })]
 

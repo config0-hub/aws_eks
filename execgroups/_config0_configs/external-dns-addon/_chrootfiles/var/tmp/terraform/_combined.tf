@@ -143,7 +143,7 @@ variable "external_dns_policy" {
 variable "addon_version" {
   description = "Version of the ExternalDNS EKS add-on"
   type        = string
-  default     = "v0.18.0-eksbuild.1"
+  default     = "v0.24.0-eksbuild.2"
 }
 
 variable "namespace" {

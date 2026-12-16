@@ -129,7 +129,7 @@ module "external_dns" {
   
   # Optional - Deployment Configuration
   namespace = "external-dns"
-  addon_version = "v0.18.0-eksbuild.1"
+  addon_version = "v0.24.0-eksbuild.2"
   
   # Optional - Advanced Configuration
   txt_owner_id = "my-cluster-external-dns"
@@ -153,7 +153,7 @@ module "external_dns" {
 | `general_external_dns_role_name` | string | **required** | Name of existing general ExternalDNS IAM role |
 | `domain_filters` | csv | None | csv string that ExternalDNS will manage |
 | `external_dns_policy` | string | `"upsert-only"` | ExternalDNS policy: `sync` or `upsert-only` |
-| `addon_version` | string | `"v0.18.0-eksbuild.1"` | Version of the ExternalDNS EKS add-on |
+| `addon_version` | string | `"v0.24.0-eksbuild.2"` | Version of the ExternalDNS EKS add-on |
 | `namespace` | string | `"external-dns"` | Kubernetes namespace for ExternalDNS |
 | `txt_owner_id` | string | `null` | Unique identifier (defaults to `{cluster}-external-dns`) |
 | `sources` | list(string) | `["service", "ingress"]` | Kubernetes resources to watch |

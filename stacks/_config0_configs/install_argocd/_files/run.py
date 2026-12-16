@@ -38,7 +38,7 @@ def run(stackargs):
                              types="str")
 
     stack.parse.add_optional(key="argocd_chart_version",
-                             default="7.1.3",
+                             default="10.20.9",
                              tags="tfvar,db,resource",
                              types="str")
 

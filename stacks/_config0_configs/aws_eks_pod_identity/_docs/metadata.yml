@@ -1,0 +1,12 @@
+desc: Associate an EKS service account with an IAM role using Pod Identity
+release: 0.1.0
+author: Gary Leong <gary@config0.com>
+license: GPL-3.0
+categories:
+   - aws
+   - kubernetes
+   - eks
+tags:
+   - eks
+   - iam
+   - kubernetes
